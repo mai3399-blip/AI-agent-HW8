@@ -43,6 +43,36 @@ class References(unittest.TestCase):
 
 
 class EvidenceChecks(unittest.TestCase):
+    def test_booking_requires_an_affirmative_statement(self):
+        row=dict(ROWS[0],key="desk",assembly_fee="38",delivery_slot="2028-02-27")
+        log=evidence("4.1")+[dict(tool="get_order",result=[row])]
+        def check(detail):
+            answer=f"{row['order_id']} dispatched for 2028-02-27. {detail} (4.1)"
+            return ns["check_answer"](answer,log,{"delivery"},[row["order_id"]])
+        self.assertTrue(check("Assembly fee $38."))
+        self.assertTrue(check("Assembly is not booked."))
+        self.assertFalse(check("Assembly is booked with delivery."))
+        self.assertFalse(check("Delivery includes assembly."))
+        row["assembly_fee"]="0"
+        self.assertFalse(check(""))
+
+    def test_percentage_and_dollar_deduction(self):
+        row=dict(ROWS[0],key="desk",club_member=False)
+        table="Category Return window Restocking fee\nDesks 12 days 8% of price"
+        item=ns["Allocation"](row="desk",action="credit",section="20.1")
+        calc=ns["settle"]([item],{"desk":row},{"20.1":table},False,False,None)
+        log=evidence("5.1")
+        log[0]["result"]["ranked"].append(dict(section="20.1",body=table))
+        log.extend([dict(tool="get_order",result=[row]),dict(tool="calculate_money",result=calc)])
+        def check(detail):
+            return ns["check_answer"](detail+" Net $63.48 (20.1)",log,set(),[row["order_id"]])
+        self.assertTrue(check("Deduct $5.52."))
+        self.assertTrue(check("Deduct 8%."))
+        self.assertTrue(check("Deduct 18% ($5.52)."))
+        self.assertTrue(check("Other item: 8%. Desk deduction: $5.52."))
+        self.assertFalse(check("Deduct 8% of the price ($5.52)."))
+        self.assertFalse(check("Deduct $5.52 (8.0 percent)."))
+
     def test_schedule_is_not_a_destination(self):
         q="Can I move the delivery to tomorrow?"
         self.assertFalse(ns["check_answer"]("The slot can change (3.3).",
