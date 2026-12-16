@@ -166,7 +166,7 @@ class Regressions(unittest.TestCase):
         client=Script(AIMessage(content="General answer."),
                       AIMessage(content="",tool_calls=[dict(id="timing",name="calculate_date",
                                 args=dict(row=ORDER+":1",field="delivery_slot"))]),
-                      AIMessage(content="Your slot is February 27, 2028. There is no fee (Section 3.3)."))
+                      AIMessage(content="Your slot is February 27, 2028. There is no fee for Club members (Section 3.3)."))
         with patch.dict(ns,Session=lambda _:Fixture(),embed=lambda _:["[]"]):
             run=ns["respond"](CUSTOMER,"Can I move my delivery?",client)
         events=run["events"]

@@ -2,7 +2,18 @@
 
 [Open the notebook in Colab](https://colab.research.google.com/github/mai3399-blip/AI-agent-HW8/blob/main/ferncastle_support.ipynb) · [Notebook source](ferncastle_support.ipynb) · [Approved plan](ARCHITECTURE.md) · [Assignment](AI_Agents_Homework_RAG_Ferncastle.pdf)
 
-**Live evaluation follow-up.** The first Colab run completed all 15 scenarios. The reported baseline was 3 passes, 7 partial answers and 5 failures. Every corrected scenario awaits live verification. The policy digest, index format, database, model and dependency pins are unchanged. For the existing indexed project, skip owner setup and indexing. Open the updated notebook in a fresh **reader** session with INDEX off.
+**Live evaluation follow-up.** The first Colab run had 3 passes, 7 partial answers and 5 failures. The second had 6 passes, 2 partial answers and 7 failures. The validation changes below await a third live run. The policy digest, index format, database, model and dependency pins are unchanged. For the existing indexed project, skip owner setup and indexing. Open the updated notebook in a fresh **reader** session with INDEX off.
+
+### Second live run and targeted corrections
+
+All 21 rejected drafts in the seven failed cases logged a combined citation warning. The previous parser missed plural groups and skipped trailing IDs. The old trace did not retain the drafts, so it cannot establish which references were missing, misparsed or unsupported in each rejection.
+
+- The validator now parses individual and grouped section numbers and checks each against nonempty text returned by search or exact reads. A heading in the outline is insufficient. An unsupported member invalidates the group. Use explicit IDs instead of ranges.
+- T4, T5, T11 and T12 had the expected core calculations. T6 showed an all-excluded order being asked for a return deadline and delivery amount. T15 showed an unrelated line being requested and subsequently credited. The validator now scopes checks to requested items, rejects unrelated credits, and distinguishes time-based denials from cited final-sale rejections.
+- T7 logged both damage deadlines and an alternative return cutoff but no settlement. The revised feedback asks for a separate calculation when quoting an eligible alternative. T9 counted the starting date as its own successor. T10 had only an elapsed interval and gave conditional advice. Relative successor dates, retrieved lead-time cutoffs and their comparison to the exercise clock are now checked explicitly.
+- Expand **diagnostic** events to inspect rejected drafts, extracted and retrieved IDs, missing or malformed references, unsupported IDs and specific retry reasons. Sensitive or untrusted drafts are withheld. Do not publish unreviewed traces. The validator checks evidence membership, not whether every cited passage semantically supports every sentence.
+
+Local checks include saved evidence replay and simulated answers. A replay supplies the tool inputs or draft explicitly and cannot show that the model will independently choose them. Regrade all 15 cases in Colab, including the six previous successes.
 
 ### What the first run established
 
