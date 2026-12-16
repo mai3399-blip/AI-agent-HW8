@@ -6,6 +6,8 @@
 
 ## Start safely
 
+**Recovering from the Colab dependency conflict.** If you ran the old install cell, choose **Runtime → Disconnect and delete runtime**, then reopen the GitHub notebook above. Check that the first cell pins both `langchain==1.5.2` and `langgraph==1.2.12`. The former requires `langgraph>=1.2.12,<1.3.0`. Installing both together avoids relying on Colab's changing preinstalled LangChain version. Run the install cell alone first. Its `%pip check` covers the entire runtime. If Colab requests a session restart, restart before importing packages and rerun the check. Resolve any notebook dependency errors before continuing. For initial indexing, select INDEX again and stop after section 3.
+
 Use a private runtime and review the cells before granting secret access. Never paste a key, password or connection string into notebook code, chat, screenshots, Git or a shared output. The public notebook contains no saved outputs. OpenAI usage can incur costs.
 
 ### Owner setup
