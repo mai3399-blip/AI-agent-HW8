@@ -2,7 +2,25 @@
 
 [Open the notebook in Colab](https://colab.research.google.com/github/mai3399-blip/AI-agent-HW8/blob/main/ferncastle_support.ipynb) · [Notebook source](ferncastle_support.ipynb) · [Approved plan](ARCHITECTURE.md) · [Assignment](AI_Agents_Homework_RAG_Ferncastle.pdf)
 
-**Live evaluation follow-up.** The first Colab run had 3 passes, 7 partial answers and 5 failures. The second had 6 passes, 2 partial answers and 7 failures. The validation changes below await a third live run. The policy digest, index format, database, model and dependency pins are unchanged. For the existing indexed project, skip owner setup and indexing. Open the updated notebook in a fresh **reader** session with INDEX off.
+**Live evaluation follow-up.** The first Colab run had 3 passes, 7 partial answers and 5 failures. The second and third each had 6 passes, 2 partial answers and 7 failures, with different outcomes by scenario. The latest changes await a fourth live run. For the existing index, open the new GitHub notebook in a fresh **reader** session with INDEX off. The model, package pins, clock, SQL, permissions and embedding digest are unchanged.
+
+### Third run and offline replay
+
+The validator recognizes bare dotted references such as `(5.1, 5.4)` and expands accepted references to `(Sections 5.1, 5.4)`. Every ID must occur in nonempty retrieved text. Standalone integer parentheses, dates, currency and percentages do not qualify. Use an explicit Section label for whole-number references. A year may be omitted when the month and day uniquely identify a verified date and any weekday agrees.
+
+The money tool now matches a credited category to the retrieved return table and checks the retrieved membership exception before using the percentage. Its trace includes the source line. A conflicting explicit rate is rejected. The validator also checks saved calculations for missing rates. A price adjustment exposes the unit difference and total, verified against the line prices and quantity. The policy table parser depends on the indexed headings and row layout. Review category matching if the PDF changes.
+
+The third-run replay used only events preceding each draft. It did not call a model, modify the saved notebook or contact Supabase. The interactive example and scenario runner produced 28 rejections. Of those, 12 passed offline validation, 9 still failed and 7 were withheld by the privacy filter.
+
+| Saved attempts | Offline result |
+|---|---|
+| T5 all three, T6 first, T7 second and third, T8 all three, T10 first, T12 third, T15 first | Accepted. The earlier T10 draft used an unambiguous month and day. |
+| Interactive example all three and T1 first two | Missing either warranty exclusions or the positive defect coverage and starting point. |
+| T2 first and T7 first | Missing order and assembly details, or missing an alternative return assessment. |
+| T12 first two | The original calculation omitted the retrieved category rate. Replaying the first tool inputs now applies it immediately. |
+| T6 second and third, T11 all three, T15 second and third | Withheld text cannot be replayed. The saved trial timing and refund calculations were available for inspection. |
+
+The two partial final answers now trigger more specific checks for positive warranty coverage and the distinction between a stated delivery limit and an undocumented offer. Regrade all scenarios in the next live session. Offline acceptance alone cannot establish completeness or repeatability.
 
 ### Second live run and targeted corrections
 
