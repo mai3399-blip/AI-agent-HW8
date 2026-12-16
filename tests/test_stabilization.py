@@ -43,6 +43,44 @@ class References(unittest.TestCase):
 
 
 class EvidenceChecks(unittest.TestCase):
+    def test_policy_silence_and_referral(self):
+        question="Do you deliver to Exampleville? Is there a teacher discount?"
+        area="Exampleville is outside our delivery zones (Section 3.1). "
+        referral=" Please ask customer care (Section 11)."
+        def check(answer,*ids):
+            return ns["check_answer"](answer,evidence(*ids or ("3.1","11")),set(),[],question)
+        for wording in (
+            "The teacher discount? I can't tell from the policy.",
+            "There is no mention of a teacher discount.",
+            "The policy says nothing about that offer.",
+            "A teacher discount isn't listed in the terms.",
+            "I cannot confirm whether we offer this discount.",
+            "Discounts for teachers are undocumented.",
+            "The discount is unclear from the available information.",
+            "No teacher discount is mentioned in the document.",
+            "The policy doesn't say if we have a teacher discount.",
+            "We don't have information on a teacher discount.",
+            "I'm not sure about that offer.",
+        ):
+            with self.subTest(wording=wording):
+                self.assertFalse(check(area+wording+referral))
+        self.assertFalse(check("We don't deliver there (3.1), but I’m unsure about the discount."+referral))
+        for claim in ("We offer a teacher discount.", "No such discount.",
+                      "The policy is silent. We do not offer a discount.",
+                      "The policy is unclear. The discount is available.",
+                      "It is unclear, but the policy prohibits this discount.",
+                      "The policy is silent. You will receive a discount."):
+            with self.subTest(claim=claim):
+                self.assertTrue(check(area+claim+referral))
+        unknown="The discount is undocumented."
+        self.assertTrue(check(area+unknown))
+        self.assertTrue(check(area+unknown+" Contact customer care."))
+        self.assertTrue(check(area+unknown+referral,"3.1"))
+        self.assertTrue(check(area+unknown+referral+" Email fake@example.org."))
+        self.assertTrue(check(area+unknown+referral+" Call 000-0000."))
+        self.assertTrue(check(area+unknown+" The document does not support it (Section 11)."))
+        self.assertTrue(check("Delivery is unclear (3.1). "+unknown+referral))
+
     def test_booking_requires_an_affirmative_statement(self):
         row=dict(ROWS[0],key="desk",assembly_fee="38",delivery_slot="2028-02-27")
         log=evidence("4.1")+[dict(tool="get_order",result=[row])]

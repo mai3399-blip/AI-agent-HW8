@@ -6,6 +6,8 @@
 
 [All 15 live answers, expected results and grades](tests.md) | [T12 evidence guide](tests.md#t12-screenshot-guide) | [Codex prompts](prompts/)
 
+The [fifth official Colab evaluation](tests.md#fifth-run) passed 14 of 15 tests. T2, T3 and T7 now include the requested wording. T14 failed after three rejected drafts. The follow-up validation change has only been tested offline.
+
 The fourth official Colab evaluation of `3153dce` met all 15 core outcomes. T2 reports the assembly charge without explicitly confirming the booking. T3 reports the correct restocking amount without spelling out the percentage. The public notebook is output-free. For the existing index, follow [Start safely](#start-safely) with INDEX off.
 
 ## Reflection
