@@ -2,7 +2,17 @@
 
 [Open the notebook in Colab](https://colab.research.google.com/github/mai3399-blip/AI-agent-HW8/blob/main/ferncastle_support.ipynb) · [Notebook source](ferncastle_support.ipynb) · [Approved plan](ARCHITECTURE.md) · [Assignment](AI_Agents_Homework_RAG_Ferncastle.pdf)
 
-**Live evaluation follow-up.** The first Colab run had 3 passes, 7 partial answers and 5 failures. The second and third each had 6 passes, 2 partial answers and 7 failures, with different outcomes by scenario. The latest changes await a fourth live run. For the existing index, open the new GitHub notebook in a fresh **reader** session with INDEX off. The model, package pins, clock, SQL, permissions and embedding digest are unchanged.
+## Final submission
+
+[All 15 live answers, expected results and grades](tests.md) | [T12 evidence guide](tests.md#t12-screenshot-guide) | [Codex prompts](prompts/)
+
+The fourth official Colab evaluation of `3153dce` met all 15 core outcomes. T2 reports the assembly charge without explicitly confirming the booking. T3 reports the correct restocking amount without spelling out the percentage. The public notebook is output-free. For the existing index, follow [Start safely](#start-safely) with INDEX off.
+
+## Reflection
+
+T12 was the hardest test because one order had three different return decisions and only one pickup fee. In an early run, retrieval missed the return table for T7. In T12, the model had the table but left out the coffee table fee. The logs also showed that our validator rejected some correct answers because of how the model wrote citations. Before Maya uses this bot with real customers, I would connect each session to a verified login and send uncertain refunds to a person for review.
+
+## Development and testing
 
 ### Third run and offline replay
 
@@ -20,7 +30,7 @@ The third-run replay used only events preceding each draft. It did not call a mo
 | T12 first two | The original calculation omitted the retrieved category rate. Replaying the first tool inputs now applies it immediately. |
 | T6 second and third, T11 all three, T15 second and third | Withheld text cannot be replayed. The saved trial timing and refund calculations were available for inspection. |
 
-The two partial final answers now trigger more specific checks for positive warranty coverage and the distinction between a stated delivery limit and an undocumented offer. Regrade all scenarios in the next live session. Offline acceptance alone cannot establish completeness or repeatability.
+The two partial final answers now trigger more specific checks for positive warranty coverage and the distinction between a stated delivery limit and an undocumented offer. Offline acceptance alone cannot establish completeness or repeatability.
 
 ### Second live run and targeted corrections
 
@@ -31,7 +41,7 @@ All 21 rejected drafts in the seven failed cases logged a combined citation warn
 - T7 logged both damage deadlines and an alternative return cutoff but no settlement. The revised feedback asks for a separate calculation when quoting an eligible alternative. T9 counted the starting date as its own successor. T10 had only an elapsed interval and gave conditional advice. Relative successor dates, retrieved lead-time cutoffs and their comparison to the exercise clock are now checked explicitly.
 - Expand **diagnostic** events to inspect rejected drafts, extracted and retrieved IDs, missing or malformed references, unsupported IDs and specific retry reasons. Sensitive or untrusted drafts are withheld. Do not publish unreviewed traces. The validator checks evidence membership, not whether every cited passage semantically supports every sentence.
 
-Local checks include saved evidence replay and simulated answers. A replay supplies the tool inputs or draft explicitly and cannot show that the model will independently choose them. Regrade all 15 cases in Colab, including the six previous successes.
+Local checks include saved evidence replay and simulated answers. A replay supplies the tool inputs or draft explicitly and cannot show that the model will independently choose them. The fourth run is reported separately in [tests.md](tests.md).
 
 ### What the first run established
 
@@ -77,12 +87,12 @@ In Colab's key icon panel, add the following secrets. Enable notebook access onl
 
 1. **Index once.** Open a fresh runtime. Set INDEX to true in section 3. Run from the install cell through section 3 only. Compare the displayed tables to the PDF. Expect 26 verified chunks. A missing secret, revision mismatch or incomplete index stops the run. Disconnect and delete the runtime, reset INDEX to false and revoke index secret access.
 2. **Answer.** Enable only the reader and OpenAI secrets. Start a fresh runtime and run through section 8. Section 3 verifies the existing index. Section 6 forces a real tool call with all six schemas and stops on failure. It does not switch models. Section 8 sends one example question. Edit its trusted customer selector and question for interactive tests.
-3. **Evaluate later.** RUN_ALL defaults to false. Enable it in section 9 to start separate conversations for all 15 messages. Review failures against the original PDF outside model context. Preserve complete answers and failed attempts in tests.md during final evaluation. Capture T12's run ID, expanded database rows, full policy passages, arithmetic and answer together. Check screenshots for secrets. The reflection and graded results belong to that later stage.
+3. **Evaluate.** RUN_ALL defaults to false. Enable it in section 9 to start separate conversations for all 15 messages. Review failures against the original PDF outside model context. Preserve complete answers and failed attempts in tests.md during final evaluation. Capture T12's run ID, expanded database rows, full policy passages, arithmetic and answer together. Check screenshots for secrets. See [tests.md](tests.md) for the completed evaluation.
 
 ## How answers are produced
 
 - A single LangGraph loop uses LangChain ChatOpenAI, the Responses API and [gpt-6-luna](https://developers.openai.com/api/docs/models/gpt-6-luna). MODEL and the exercise clock are defined once in section 1. The agent uses the fixed Monday, February 15, 2027 date. No test labels or expected answers enter its messages.
-- pypdf reads the SHA-256-checked original from the repository or a pinned GitHub revision. The cover is retained for inspection. The contents list verifies 11 parent headings. The ordered body is reconstructed exactly after trimming margins and removing page headers. Subsections, tables and continuations stay together, with parent headings and source page ranges.
+- pypdf reads the SHA-256-checked original from the repository or a pinned GitHub revision. The cover is retained for inspection. The contents list verifies 11 parent headings. The ordered body is reconstructed exactly after trimming margins and removing page headers. The 26 variable-length chunks follow numbered sections and subsections without sliding-window overlap. Tables and continuations stay together, with parent headings and source page ranges.
 - [text-embedding-3-small](https://developers.openai.com/api/docs/models/text-embedding-3-small) embeds heading and text into 1,536 dimensions. A digest covers the PDF, parser output and embedding settings. A unique document/section key and insert-on-conflict protect reruns. Existing text is checked before reuse. A changed revision needs a separately authorized index run.
 - **search_policy** starts with six cosine-ranked pgvector hits plus missing definitions and counting guidance. Topic cues select related section titles from the PDF outline. **read_sections** fetches missing text from the index, including relevant exceptions and membership guidance. The model can refine searches. The outline is navigation metadata. Only returned passages count as citation evidence.
 - **list_orders** and **get_order** use fixed parameterized Psycopg queries. Every read runs in a fresh read-only transaction with a transaction-local customer setting. RLS and explicit ownership predicates filter orders and lines. A missing scope yields no personal rows. Catalog data is shared. Explicit order IDs are checked before model invocation. A foreign or unknown ID yields the same response. Only a note-presence flag is returned. Raw note instructions cannot reach the model.
