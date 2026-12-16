@@ -6,7 +6,9 @@
 
 [All 15 live answers, expected results and grades](tests.md) | [T12 evidence guide](tests.md#t12-screenshot-guide) | [Codex prompts](prompts/)
 
-The [sixth official Colab evaluation](tests.md#sixth-run) had 12 passes, one partial answer (T11) and two failures (T8 and T14). The changes below have only been verified offline.
+The [seventh official Colab evaluation](tests.md#seventh-run) of [c428b8b](https://github.com/mai3399-blip/AI-agent-HW8/tree/c428b8b) produced all 15 core outcomes. The strict audit counts 13 passes and two partial answers. T3 blurs the request and pickup deadlines. T7 gives the expected date and refund but hedges about sideboard eligibility. T8, T11 and T14 now meet the previously missed requirements.
+
+The [sixth official Colab evaluation](tests.md#sixth-run) had 12 passes, one partial answer (T11) and two failures (T8 and T14). The following changes were tested in run seven.
 
 - Price calculations show arithmetic for a purchase. The validator checks each order's retrieved price-match deadline before requiring a payable credit. It reads dollar amounts consistently across Markdown and common USD formats.
 - The agent asks for a simple cited referral when the policy is silent. For an explicit referral with one verified contact passage, the application can supply the missing contact citation before validation. Supplied contact details still need evidence. This cannot supply a missing delivery rule or repair an unsupported citation.
@@ -19,7 +21,7 @@ The fourth official Colab evaluation of `3153dce` met all 15 core outcomes. T2 r
 
 ## Reflection
 
-T12 was the hardest test because one order had three different return decisions and only one pickup fee. In an early run, retrieval missed the return table for T7. In T12, the model had the table but left out the coffee table fee. The logs also showed that our validator rejected some correct answers because of how the model wrote citations. Before Maya uses this bot with real customers, I would connect each session to a verified login and send uncertain refunds to a person for review.
+T12 was the hardest test because the refund depended on three different items and one shared pickup fee. In an early run, retrieval missed the return table for T7. In T12, the model had the right table but missed the coffee table fee. The logs also showed that our validator rejected a correct T8 answer because it expected credit for an expired order. Before Maya uses the bot with real customers, I would link each session to a verified login and send uncertain return decisions to a person for review.
 
 ## Development and testing
 
