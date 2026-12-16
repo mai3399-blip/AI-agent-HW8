@@ -6,6 +6,8 @@
 
 ## Start safely
 
+**Colab and Jedi.** The first cell installs `jedi==0.19.2` because Colab can ship IPython 7.34.0 without its required Jedi package. This pin accepts Colab's Parso 0.8.8. It leaves IPython and Parso under Colab's management. If the only message in an existing session was that Jedi was missing, run the updated first cell and look for `No broken requirements found.` before continuing. The local compatibility check cannot certify the entire hosted runtime.
+
 **Recovering from the Colab dependency conflict.** If you ran the old install cell, choose **Runtime → Disconnect and delete runtime**, then reopen the GitHub notebook above. Check that the first cell pins both `langchain==1.5.2` and `langgraph==1.2.12`. The former requires `langgraph>=1.2.12,<1.3.0`. Installing both together avoids relying on Colab's changing preinstalled LangChain version. Run the install cell alone first. Its `%pip check` covers the entire runtime. If Colab requests a session restart, restart before importing packages and rerun the check. Resolve any notebook dependency errors before continuing. For initial indexing, select INDEX again and stop after section 3.
 
 Use a private runtime and review the cells before granting secret access. Never paste a key, password or connection string into notebook code, chat, screenshots, Git or a shared output. The public notebook contains no saved outputs. OpenAI usage can incur costs.
