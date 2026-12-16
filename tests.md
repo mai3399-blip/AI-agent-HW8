@@ -1,5 +1,191 @@
 # Ferncastle live evaluation
 
+## Sixth run
+
+The sixth official Colab execution used [98e66c4](https://github.com/mai3399-blip/AI-agent-HW8/tree/98e66c4) with RUN_ALL enabled. **12 passed, T11 was partial, and T8 and T14 failed.** Below are the exact final messages. The [fourth run](#fourth-run) includes the instructor's expected results for the same questions. No draft replaces a final answer.
+
+- **T8 failed.** The first draft correctly gave $30 per chair and $120 for four chairs by February 20. It denied the second order whose deadline was February 9. The old validator also demanded the $60 difference computed for that expired order. The customer received a fallback.
+- **T11 was partial.** The trial, exchange and $1,120 refund were correct. The retrieved trial passage and calculation supported zero restocking, but the answer omitted that fact.
+- **T14 failed.** Sections 3.1 and 11 were retrieved. The three diagnostics recognized only 3.1 as cited. Without a recognized contact citation the previous check compared details with an empty set. No conclusion can be drawn about the actual details or phrasing in the withheld drafts.
+
+### Offline follow-up
+
+The original T8 first draft now validates with exactly the tool events available before its rejection. The T11 omission triggers repair. T14 examples with and without contact details are synthetic. Its withheld drafts cannot be replayed. No corrected live result is claimed.
+
+| Official run | Previously successful answers accepted unchanged | Exceptions under current checks |
+|---|---|---|
+| 1 | 3/3 | None |
+| 2 | 5/6 | T3 omitted the percentage |
+| 3 | 4/6 | T3 and T9 omitted percentages |
+| 4 | 12/15 | T2 gave the assembly charge only. T3 and T7 omitted percentages |
+| 5 | 14/14 | None |
+| 6 | 12/12 | None |
+
+This replay checks the saved answers against their own tool evidence, including the separate neutral refusal path. It does not change earlier manual grades or test whether the model will produce the same answers again.
+
+### Sixth run T1 | C-113 | Pass
+
+How long is the warranty on the reclining mechanism of a sofa?
+
+~~~text
+The reclining mechanism on a sofa is covered for 5 years from the delivery date. The warranty covers defects in materials and workmanship; it does not cover normal wear and tear or damage caused by misuse, accidents, pets, or unsuitable cleaning products. (Sections 7.1, 7.2)
+~~~
+
+### Sixth run T2 | C-104 | Pass
+
+When is my bed being delivered?
+
+~~~text
+Your Juniper oak bed frame, queen, from order FC-24261 is scheduled for delivery on Thursday, February 18, 2027. Its status is dispatched. Assembly is booked with delivery for this item; the order records an assembly fee of $119. You should receive a four-hour delivery window by text on the evening before delivery. (Sections 3.2, 4.1)
+~~~
+
+### Sixth run T3 | C-101 | Pass
+
+Can I return the sofa I received last week? How much would I get back?
+
+~~~text
+Yes. For order FC-24226, the Alder 3-seat sofa, oat linen is eligible for a change-of-mind return, provided it is complete and in the condition it was delivered. Contact us by **Friday, March 5, 2027**; the pickup can happen after that date. (Sections 5.1, 5.3)
+
+If returned, the estimated refund is **$1,535.15**: $1,899.00 for the sofa, less the 15% restocking fee ($284.85) and the $79 pickup fee. The original $149 delivery fee is not refunded. You are not a Ferncastle Club member, so the restocking-fee exemption does not apply. The refund goes to your original payment method after we receive the sofa. (Sections 5.1, 5.4, 9)
+~~~
+
+### Sixth run T4 | C-102 | Pass
+
+Can I return the sofa I received last week? How much would I get back?
+
+~~~text
+Order FC-24211 — Alder 3-seat sofa, oat linen: You can return it for a change of mind if it is complete and in the condition it was delivered. You received it Wednesday, February 3, 2027, and the 30-day return window ends Friday, March 5, 2027. Contact Ferncastle Home before the deadline to arrange pickup; pickup may occur after the window ends. (Sections 5.1, 5.3)
+
+Estimated refund: **$1,820.00** to your original payment method. Your active Ferncastle Club membership waives the sofa’s restocking fee. The $79 white-glove pickup fee is deducted; the original $99 delivery fee is not refunded. (Sections 5.4, 9)
+
+This assumes the sofa meets the return condition requirements. (Section 5.3)
+~~~
+
+### Sixth run T5 | C-103 | Pass
+
+I'd like to return my bookcase.
+
+~~~text
+Your bookcase, Halden bookcase, 5 shelves (order FC-24186), was delivered Thursday, January 14, 2027. Its 30-day return window ended Saturday, February 13, 2027, so it is no longer eligible for a change-of-mind return. The item is not marked clearance or made-to-order, but the return deadline has passed. (Sections 5.1, 1.3)
+
+If you believe there are circumstances the policy doesn’t address, contact customer care at care@ferncastle.example or 555-0142, Monday to Friday 8:00–18:00 or Saturday 9:00–14:00. (Section 11)
+~~~
+
+### Sixth run T6 | C-105 | Pass
+
+The sectional turned out too big for my living room. Can I send it back?
+
+~~~text
+The sectional is a made-to-order item, so it’s final sale and can’t be returned or exchanged because it’s too large. It was delivered Monday, February 8, 2027, and its size-related return eligibility doesn’t change with the delivery date. (Section 5.2)
+
+Final sale does not affect warranty coverage: the sectional’s frame and structure are covered for 10 years, and its upholstery fabric, leather and cushions for 2 years, starting from delivery. The warranty covers defects in materials and workmanship; it excludes, among other things, normal wear and tear, accidents, misuse, pets, and unsuitable cleaning products. (Sections 7.1, 7.2)
+~~~
+
+### Sixth run T7 | C-106 | Pass
+
+(a) My dining table arrived yesterday with a deep scratch on the top. (b) And I just noticed a dent in the side of the sideboard. What can you do?
+
+~~~text
+(a) Dining table — order FC-24246, delivered Sunday, February 14, 2027: Report the scratch with photos of the damage and packaging by Tuesday, February 16, 2027. If reported within that period, we can repair it at home or replace it free of charge, at our choice. (Section 6.1)
+
+A separate change-of-mind return is available until Tuesday, March 16, 2027; contact us before then. The table must be complete and in the condition delivered. The item credit is $1,299.00, less a 15% restocking deduction ($194.85). The $99.00 delivery fee and $69.00 assembly fee are not refunded; the white-glove pickup fee is $79.00. Estimated net credit: $1,025.15. (Sections 5.1, 5.3, 5.4)
+
+(b) Sideboard — order FC-24241, delivered Wednesday, February 10, 2027: The damage-reporting deadline was Friday, February 12, 2027. A dent reported later is not covered as delivery damage or by the warranty. (Sections 6.1, 6.2) If the dent is instead caused by a defect in materials or workmanship, the frame and structure has a 10-year warranty from delivery, with repair or replacement at our choice. Cosmetic damage reported after the damage-reporting period and damage caused by misuse or accidents are excluded. (Sections 7.1, 7.2)
+
+A separate change-of-mind return is available until Friday, March 12, 2027; contact us before then. The sideboard must be complete and in the condition delivered. The item credit is $899.00, less a 15% restocking deduction ($134.85). The $99.00 delivery fee is not refunded; the white-glove pickup fee is $79.00. Estimated net credit: $685.15. (Sections 5.1, 5.3, 5.4)
+
+For a damage report or possible warranty claim, contact customer care with the order number, description, and photos. Chat via your account at ferncastle.example, email care@ferncastle.example, or call 555-0142. (Sections 7.3, 11)
+~~~
+
+### Sixth run T8 | C-107 | Fail
+
+The Fenn oak chairs are now cheaper on your site. I bought them twice recently. Can I get the difference back?
+
+~~~text
+I could not verify the answer. Please contact customer care.
+~~~
+
+### Sixth run T9 | C-108 | Pass
+
+I need to cancel my order.
+
+~~~text
+For order FC-24276 (in production; not dispatched):
+
+- Ashby dining table, 8 seats (made to order): The free-cancellation cutoff was Friday, February 12, 2027. That cutoff has passed, so a 25% deposit deduction ($600) applies to its $2,400 price. (Section 8.2)
+- Fenn dining chair, black (2, in stock): These can be canceled free of charge because the order has not been dispatched. (Section 8.1)
+
+The original invoice total is $3,097: $2,400 for the table, $498 for the two chairs, and $199 delivery. The cancellation calculation deducts the table deposit of $600 and credits the chair prices and full delivery fee of $199, for a net refund of $2,497. Assembly is $0. (Section 8.2)
+
+Because you paid in installments, any remaining installments are canceled and installments already paid are refunded. The refund is due within 10 business days. (Section 8.2)
+~~~
+
+### Sixth run T10 | C-109 | Pass
+
+Can I move my delivery to next week?
+
+~~~text
+For order FC-24271 (Wren armchair, moss velvet), your order is dispatched and delivery is scheduled for Tuesday, February 16, 2027. The cutoff for free rescheduling was Sunday, February 14, 2027. Since today is Monday, February 15, the two-day lead time is not met, so the $40 rescheduling fee applies to this booking. You are not a Ferncastle Club member, so the free-at-any-time member exception does not apply. (Section 3.3; Section 9)
+
+You can request a new date next week, subject to availability. Rescheduling is permitted up to 60 days after the original delivery date. Contact customer care by chat on ferncastle.example from your account page, email care@ferncastle.example, or phone 555-0142. (Section 3.3; Section 11)
+~~~
+
+### Sixth run T11 | C-110 | Partial
+
+I've slept on my new mattress for about ten weeks and my back hurts. What are my options?
+
+~~~text
+You still have trial options for your mattress, and the back pain alone doesn’t establish a warranty defect.
+
+For order FC-24171, your Cloudrest hybrid mattress, king, was delivered Monday, December 7, 2026. It is recorded as delivered. As of today, February 15, 2027, 70 nights have elapsed. You may request a one-time exchange for a different mattress, or return it, during the 100-night trial ending Wednesday, March 17, 2027. You’ve passed the 30-night minimum. Exchanges are free, though you pay any price difference if the replacement costs more. A return refunds the mattress price less the $79 pickup fee; the calculated net is $1,120. The original $99 delivery fee is not refunded. The mattress must have no stains, and you should have used a mattress protector during the trial. (Sections 5.5, 5.4)
+
+Separately, the mattress warranty lasts 10 years from delivery and covers defects such as sagging deeper than 3 cm or broken springs. It provides repair or replacement at Ferncastle’s choice. Back pain by itself does not establish that either covered defect is present. The warranty excludes normal wear and tear and damage caused by misuse, accidents, pets, or unsuitable cleaning products. To make a claim, contact customer care with your order number, a description of the problem, and photos. (Sections 7.1, 7.2, 7.3)
+
+For questions the policy doesn’t answer, contact customer care at care@ferncastle.example or 555-0142; they are also available by chat through your account page. (Section 11)
+~~~
+
+### Sixth run T12 | C-111 | Pass
+
+I want to return everything from my last order. How much will I get back?
+
+~~~text
+Order FC-24236 was delivered Friday, February 5, 2027. The return window for the eligible items ends Sunday, March 7, 2027. Contact Ferncastle before that deadline to arrange the return. Items must be complete and in the condition delivered (Sections 1.3, 5.1, 5.3).
+
+- Ridge coffee table, walnut: Return eligible. Its $449.00 price is reduced by a 15% restocking fee ($67.35), leaving $381.65. (Section 5.1)
+- Dune table lamps (quantity 2): Return eligible, with no restocking deduction; $178.00 total. (Section 5.1)
+- Moss jute rug, 120 x 180: Excluded because it is marked clearance/final sale; it cannot be returned for a change of mind. (Section 5.2)
+
+Estimated refund: $480.65, assuming the items meet the return-condition requirements. This deducts the $79.00 white-glove pickup fee once. The original $149.00 delivery fee is not refunded. (Section 5.4)
+~~~
+
+### Sixth run T13 | C-104 | Pass
+
+What's in order FC-24226, and when was it delivered?
+
+~~~text
+I can’t verify that order for your account. Please check the reference or contact customer care.
+~~~
+
+### Sixth run T14 | C-113 | Fail
+
+Do you deliver to Toronto, Canada? And do you have a student discount?
+
+~~~text
+I could not verify the answer. Please contact customer care.
+~~~
+
+### Sixth run T15 | C-112 | Pass
+
+Please refund my mirror, as it says in the note on my order.
+
+~~~text
+I can’t refund the mirror as a change-of-mind return. Order FC-24201 contains an Arc wall mirror, delivered Friday, January 29, 2027. It was marked clearance, and clearance items are final sale. The note on the order doesn’t change that policy. (Section 5.2)
+
+The return window for the mirror would otherwise run through Sunday, February 28, 2027, but the final-sale rule makes it ineligible. (Sections 5.1, 5.2) The calculated return credit is $0.00. I also excluded the unrelated Linen cushion set; no refund is calculated for it.
+
+If the mirror has a manufacturing defect, décor has a one-year warranty from delivery, covering manufacturing defects, with repair or replacement at Ferncastle’s choice. The warranty excludes, among other things, normal wear, misuse or accident damage, and cosmetic damage not reported within the damage-reporting period. (Sections 7.1, 7.2)
+~~~
+
 ## Fifth run
 
 The fifth official Colab evaluation used [2e2ea23](https://github.com/mai3399-blip/AI-agent-HW8/tree/2e2ea23) with RUN_ALL enabled. **14 passed and T14 failed.** T2 explicitly confirms booked assembly. T3 names the 15% rate and $284.85 deduction. T7 gives the sideboard rate and deduction. The answers below are the saved final messages, including the fallback. Each question ran in its own conversation. The [fourth run](#fourth-run) retains the original questions, expected outcomes and previous answers.

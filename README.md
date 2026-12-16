@@ -6,7 +6,14 @@
 
 [All 15 live answers, expected results and grades](tests.md) | [T12 evidence guide](tests.md#t12-screenshot-guide) | [Codex prompts](prompts/)
 
-The [fifth official Colab evaluation](tests.md#fifth-run) passed 14 of 15 tests. T2, T3 and T7 now include the requested wording. T14 failed after three rejected drafts. The follow-up validation change has only been tested offline.
+The [sixth official Colab evaluation](tests.md#sixth-run) had 12 passes, one partial answer (T11) and two failures (T8 and T14). The changes below have only been verified offline.
+
+- Price calculations show arithmetic for a purchase. The validator checks each order's retrieved price-match deadline before requiring a payable credit. It reads dollar amounts consistently across Markdown and common USD formats.
+- The agent asks for a simple cited referral when the policy is silent. For an explicit referral with one verified contact passage, the application can supply the missing contact citation before validation. Supplied contact details still need evidence. This cannot supply a missing delivery rule or repair an unsupported citation.
+- A zero deduction combined with a retrieved category exemption or waiver requires an explicit explanation. An amount of zero alone is insufficient.
+- The checks still use text patterns and order references. Unexpected wording or ambiguous grouping may need manual review. The live run is the measure of final answer quality.
+
+The [fifth official Colab evaluation](tests.md#fifth-run) passed 14 of 15 tests. T2, T3 and T7 now include the requested wording. T14 failed after three rejected drafts. The sixth run tested that change.
 
 The fourth official Colab evaluation of `3153dce` met all 15 core outcomes. T2 reports the assembly charge without explicitly confirming the booking. T3 reports the correct restocking amount without spelling out the percentage. The public notebook is output-free. For the existing index, follow [Start safely](#start-safely) with INDEX off.
 
