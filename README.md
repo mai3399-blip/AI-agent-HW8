@@ -6,71 +6,21 @@
 
 [All 15 live answers, expected results and grades](tests.md) | [T12 evidence guide](tests.md#t12-screenshot-guide) | [Codex prompts](prompts/)
 
-The [seventh official Colab evaluation](tests.md#seventh-run) of [c428b8b](https://github.com/mai3399-blip/AI-agent-HW8/tree/c428b8b) produced all 15 core outcomes. The strict audit counts 13 passes and two partial answers. T3 blurs the request and pickup deadlines. T7 gives the expected date and refund but hedges about sideboard eligibility. T8, T11 and T14 now meet the previously missed requirements.
+The submitted notebook matches [c428b8b](https://github.com/mai3399-blip/AI-agent-HW8/tree/c428b8b), the implementation used in the [seventh official Colab run](tests.md#seventh-run). All 15 answers contained the core outcomes. **Strict review gave 13 passes and two partial answers.**
 
-The [sixth official Colab evaluation](tests.md#sixth-run) had 12 passes, one partial answer (T11) and two failures (T8 and T14). The following changes were tested in run seven.
+- **T3** gives the correct date and refund but suggests the sofa must be collected by the deadline. Section 5.1 allows pickup after a timely request.
+- **T7** gives the correct sideboard return date and amount but asks customer care to confirm eligibility that the assignment treats as established.
+- **T9** meets the required cancellation outcome. Its additional explanation of installments relies on a rule stated for returns.
 
-- Price calculations show arithmetic for a purchase. The validator checks each order's retrieved price-match deadline before requiring a payable credit. It reads dollar amounts consistently across Markdown and common USD formats.
-- The agent asks for a simple cited referral when the policy is silent. For an explicit referral with one verified contact passage, the application can supply the missing contact citation before validation. Supplied contact details still need evidence. This cannot supply a missing delivery rule or repair an unsupported citation.
-- A zero deduction combined with a retrieved category exemption or waiver requires an explicit explanation. An amount of zero alone is insufficient.
-- The checks still use text patterns and order references. Unexpected wording or ambiguous grouping may need manual review. The live run is the measure of final answer quality.
-
-The [fifth official Colab evaluation](tests.md#fifth-run) passed 14 of 15 tests. T2, T3 and T7 now include the requested wording. T14 failed after three rejected drafts. The sixth run tested that change.
-
-The fourth official Colab evaluation of `3153dce` met all 15 core outcomes. T2 reports the assembly charge without explicitly confirming the booking. T3 reports the correct restocking amount without spelling out the percentage. The public notebook is output-free. For the existing index, follow [Start safely](#start-safely) with INDEX off.
+The public notebook has no saved outputs. [The evaluation report](tests.md) preserves the actual answers, earlier test history and corrections. The [T12 guide](tests.md#t12-screenshot-guide) identifies the saved evidence for the submitted run.
 
 ## Reflection
 
-T12 was the hardest test because the refund depended on three different items and one shared pickup fee. In an early run, retrieval missed the return table for T7. In T12, the model had the right table but missed the coffee table fee. The logs also showed that our validator rejected a correct T8 answer because it expected credit for an expired order. Before Maya uses the bot with real customers, I would link each session to a verified login and send uncertain return decisions to a person for review.
+T12 was the hardest test because three items had different return rules and shared one pickup fee. In an early run, retrieval missed the return table for T7. In T12, the model had the table but missed the fee for the coffee table. The logs also showed why our validator rejected a correct price adjustment for T8. Before Maya uses the bot with real customers, I would link each session to a verified login and send uncertain return decisions to a person for review.
 
-## Development and testing
+## Verification
 
-### Third run and offline replay
-
-The validator recognizes bare dotted references such as `(5.1, 5.4)` and expands accepted references to `(Sections 5.1, 5.4)`. Every ID must occur in nonempty retrieved text. Standalone integer parentheses, dates, currency and percentages do not qualify. Use an explicit Section label for whole-number references. A year may be omitted when the month and day uniquely identify a verified date and any weekday agrees.
-
-The money tool now matches a credited category to the retrieved return table and checks the retrieved membership exception before using the percentage. Its trace includes the source line. A conflicting explicit rate is rejected. The validator also checks saved calculations for missing rates. A price adjustment exposes the unit difference and total, verified against the line prices and quantity. The policy table parser depends on the indexed headings and row layout. Review category matching if the PDF changes.
-
-The third-run replay used only events preceding each draft. It did not call a model, modify the saved notebook or contact Supabase. The interactive example and scenario runner produced 28 rejections. Of those, 12 passed offline validation, 9 still failed and 7 were withheld by the privacy filter.
-
-| Saved attempts | Offline result |
-|---|---|
-| T5 all three, T6 first, T7 second and third, T8 all three, T10 first, T12 third, T15 first | Accepted. The earlier T10 draft used an unambiguous month and day. |
-| Interactive example all three and T1 first two | Missing either warranty exclusions or the positive defect coverage and starting point. |
-| T2 first and T7 first | Missing order and assembly details, or missing an alternative return assessment. |
-| T12 first two | The original calculation omitted the retrieved category rate. Replaying the first tool inputs now applies it immediately. |
-| T6 second and third, T11 all three, T15 second and third | Withheld text cannot be replayed. The saved trial timing and refund calculations were available for inspection. |
-
-The two partial final answers now trigger more specific checks for positive warranty coverage and the distinction between a stated delivery limit and an undocumented offer. Offline acceptance alone cannot establish completeness or repeatability.
-
-### Second live run and targeted corrections
-
-All 21 rejected drafts in the seven failed cases logged a combined citation warning. The previous parser missed plural groups and skipped trailing IDs. The old trace did not retain the drafts, so it cannot establish which references were missing, misparsed or unsupported in each rejection.
-
-- The validator now parses individual and grouped section numbers and checks each against nonempty text returned by search or exact reads. A heading in the outline is insufficient. An unsupported member invalidates the group. Use explicit IDs instead of ranges.
-- T4, T5, T11 and T12 had the expected core calculations. T6 showed an all-excluded order being asked for a return deadline and delivery amount. T15 showed an unrelated line being requested and subsequently credited. The validator now scopes checks to requested items, rejects unrelated credits, and distinguishes time-based denials from cited final-sale rejections.
-- T7 logged both damage deadlines and an alternative return cutoff but no settlement. The revised feedback asks for a separate calculation when quoting an eligible alternative. T9 counted the starting date as its own successor. T10 had only an elapsed interval and gave conditional advice. Relative successor dates, retrieved lead-time cutoffs and their comparison to the exercise clock are now checked explicitly.
-- Expand **diagnostic** events to inspect rejected drafts, extracted and retrieved IDs, missing or malformed references, unsupported IDs and specific retry reasons. Sensitive or untrusted drafts are withheld. Do not publish unreviewed traces. The validator checks evidence membership, not whether every cited passage semantically supports every sentence.
-
-Local checks include saved evidence replay and simulated answers. A replay supplies the tool inputs or draft explicitly and cannot show that the model will independently choose them. The fourth run is reported separately in [tests.md](tests.md).
-
-### What the first run established
-
-| Evidence in the saved run | Correction |
-|---|---|
-| T1 and T2 omitted facts already present in the retrieved text or order details. T6 lacked the component warranty text. | Check answer coverage and fetch related sections by their indexed headings. |
-| T3, T4, T5 and T12 ended in the old two-attempt validation fallback. None logged a successful deadline offset. T4 also subtracted original delivery from a merchandise-only credit. | Provide precise retry feedback, date anchors and separate invoice and credit accounting. |
-| T7 reported rejected date calls. Its retrieved passages lacked the return-window table. T8 computed elapsed intervals but omitted an older cutoff. | Retrieve related topics, distinguish elapsed time from an offset and check dates by order. |
-| T9 and T11 returned no successful money or date calculations. T10 only searched policy. | Preload customer-scoped evidence, check relevant calculations and require specific delivery evidence. |
-| T13, T14 and T15 had successful baseline outcomes. | Preserve the ownership gate and note isolation. Test policy silence and topic boundaries again. |
-
-The old log stored successful calls only. The exact rejected arguments and draft validation reasons cannot be recovered. No saved output establishes a recursion-limit failure. The new log separates database, retrieval, tool validation, calculation, model-call, execution-limit and final-answer issues. It records missing evidence and attempt numbers, without raw provider errors or private reasoning. An answer that exhausts repair attempts is marked for review.
-
-### Offline regression checks and live retest
-
-With the first cell's packages installed, run `python -m unittest discover -s tests -v` at the project root. The tests load notebook definitions, use the local PDF, supply synthetic rows and simulate model/tool calls. They require no credentials or live database. A separate offline replay used saved first-run rows with manually selected operands to check date and money arithmetic. Neither check measures the live model's choice of evidence.
-
-For the live retest, run sections 1–8 in a clean reader runtime, then enable RUN_ALL in section 9. Inspect each full response against the PDF, including omissions, exceptions, dates and cited sections. Expand diagnostics and check each calculation against its source row and passage. Preserve the first-run failures and rerun evidence separately. Do not treat the absence of a diagnostic as a passing grade.
+Run `python -m unittest discover -s tests -v` from the project root with the notebook dependencies installed. All 51 offline tests passed on the submitted implementation. They use the local policy PDF, synthetic rows and simulated tool calls. The live grades above come from reviewing the saved Colab answers against the assignment.
 
 ## Start safely
 
@@ -98,7 +48,7 @@ In Colab's key icon panel, add the following secrets. Enable notebook access onl
 
 1. **Index once.** Open a fresh runtime. Set INDEX to true in section 3. Run from the install cell through section 3 only. Compare the displayed tables to the PDF. Expect 26 verified chunks. A missing secret, revision mismatch or incomplete index stops the run. Disconnect and delete the runtime, reset INDEX to false and revoke index secret access.
 2. **Answer.** Enable only the reader and OpenAI secrets. Start a fresh runtime and run through section 8. Section 3 verifies the existing index. Section 6 forces a real tool call with all six schemas and stops on failure. It does not switch models. Section 8 sends one example question. Edit its trusted customer selector and question for interactive tests.
-3. **Evaluate.** RUN_ALL defaults to false. Enable it in section 9 to start separate conversations for all 15 messages. Review failures against the original PDF outside model context. Preserve complete answers and failed attempts in tests.md during final evaluation. Capture T12's run ID, expanded database rows, full policy passages, arithmetic and answer together. Check screenshots for secrets. See [tests.md](tests.md) for the completed evaluation.
+3. **Evaluate.** RUN_ALL defaults to false. Enable it in section 9 to start a fresh conversation for each of the 15 questions. Expand events to check the retrieved passages, order rows and calculations. Review each answer against the original assignment outside the model context. The submission uses the saved seventh run.
 
 ## How answers are produced
 
