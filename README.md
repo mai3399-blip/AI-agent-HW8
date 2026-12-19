@@ -16,7 +16,27 @@ The public notebook has no saved outputs. [The evaluation report](tests.md) pres
 
 ## Reflection
 
-T12 was the hardest test because three items had different return rules and shared one pickup fee. In an early run, retrieval missed the return table for T7. In T12, the model had the table but missed the fee for the coffee table. The logs also showed why our validator rejected a correct price adjustment for T8. Before Maya uses the bot with real customers, I would link each session to a verified login and send uncertain return decisions to a person for review.
+**1. Which test was hardest, and why?**
+
+
+
+The hardest test for me was T7 because the bot had to handle two damaged products, check different deadlines, and apply different warranty and return rules.
+
+
+
+**2. Which failures came from retrieval, and which from the model?**
+
+
+
+Some retrieval failures happened because the bot did not find all the relevant policy sections, so I added extra retrieval of important sections, such as the rules for counting days. In T3, the model had the correct information but did not clearly explain the difference between the deadline for requesting a return and the actual pickup date.
+
+
+
+**3. What would you change before Maya puts the bot in front of real customers?**
+
+
+
+I would test more situations, such as return requests on the last allowed day and returns of only some products from an order. I would also test more attempts to access other customers' orders and improve the bot's answers when the policy is not clear.
 
 ## Verification
 
